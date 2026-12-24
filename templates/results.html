@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Travel Plan — TripMate AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+</head>
+<body class="dashboard-body">
+<header class="site-header"><nav class="nav container"><a class="brand" href="/"><span class="brand-mark"><i class="fa-solid fa-paper-plane"></i></span><span>TripMate<span class="brand-ai"> AI</span></span></a><button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button><div class="nav-links" id="navLinks"><a href="/">Home</a><a class="active" href="/#plan">Plan Trip</a><a href="/monitoring">Monitoring</a><a class="nav-cta" href="/#plan">New trip <i class="fa-solid fa-plus"></i></a></div></nav></header>
+<main class="dashboard-main container">
+  <div class="dashboard-top"><div><span class="eyebrow">YOUR TRIPMATE OVERVIEW</span><h1>Your travel <span>blueprint.</span></h1><p id="tripSubtitle">Your generated travel information will appear here.</p></div><a class="btn btn-outline" href="/#plan"><i class="fa-solid fa-plus"></i> Plan another trip</a></div>
+  <div id="resultsNotice" class="notice" role="status" aria-live="polite"><i class="fa-solid fa-circle-info"></i><span>Waiting for travel plan data...</span></div>
+  <div class="results-grid">
+    <section class="result-panel flight-panel"><div class="panel-heading"><div class="panel-icon"><i class="fa-solid fa-plane"></i></div><div><span class="panel-kicker">GETTING THERE</span><h2>Flight information</h2></div></div><div id="flightContent" class="panel-content empty-state">Flight details have not been provided by the backend.</div></section>
+    <section class="result-panel hotel-panel"><div class="panel-heading"><div class="panel-icon teal"><i class="fa-solid fa-hotel"></i></div><div><span class="panel-kicker">WHERE TO STAY</span><h2>Hotel recommendations</h2></div></div><div id="hotelContent" class="panel-content empty-state">Hotel recommendations have not been provided by the backend.</div></section>
+    <section class="result-panel itinerary-panel"><div class="panel-heading"><div class="panel-icon violet"><i class="fa-solid fa-route"></i></div><div><span class="panel-kicker">MAKE THE MOST OF IT</span><h2>Day-by-day itinerary</h2></div></div><div id="itineraryContent" class="panel-content empty-state">Your itinerary has not been provided by the backend.</div></section>
+    <section class="result-panel budget-panel"><div class="panel-heading"><div class="panel-icon amber"><i class="fa-solid fa-wallet"></i></div><div><span class="panel-kicker">SPEND WITH CLARITY</span><h2>Budget breakdown</h2></div></div><div id="budgetContent" class="panel-content empty-state">Budget details have not been provided by the backend.</div></section>
+    <section class="result-panel recommendations-panel"><div class="panel-heading"><div class="panel-icon"><i class="fa-solid fa-sparkles"></i></div><div><span class="panel-kicker">A LITTLE EXTRA INSPIRATION</span><h2>Final recommendations</h2></div></div><div id="recommendationsContent" class="panel-content empty-state">Recommendations have not been provided by the backend.</div></section>
+  </div>
+  <details class="raw-panel"><summary><i class="fa-solid fa-code"></i> View raw backend response</summary><pre id="rawResponse">No response loaded.</pre></details>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="/"><span class="brand-mark"><i class="fa-solid fa-paper-plane"></i></span><span>TripMate<span class="brand-ai"> AI</span></span></a><p>Intelligent travel planning, powered by coordinated AI agents.</p><span class="copyright">© <span class="year"></span> TripMate AI</span></div></footer>
+<script src="{{ url_for('static', path='js/results.js') }}" defer></script>
+</body></html>
